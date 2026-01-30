@@ -1,0 +1,288 @@
+{
+  "info": {
+    "name": "Go-Nimbus FAQ API",
+    "description": "Complete API collection for Go-Nimbus FAQ Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the API is running"
+      }
+    },
+    {
+      "name": "Get All FAQs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/faqs?page=1&limit=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["faqs"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            },
+            {
+              "key": "category",
+              "value": "technical",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "published",
+              "disabled": true
+            },
+            {
+              "key": "search",
+              "value": "AVA",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Get all FAQs with optional filtering"
+      }
+    },
+    {
+      "name": "Get Published FAQs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/faqs?status=published",
+          "host": ["{{baseUrl}}"],
+          "path": ["faqs"],
+          "query": [
+            {
+              "key": "status",
+              "value": "published"
+            }
+          ]
+        },
+        "description": "Get only published FAQs"
+      }
+    },
+    {
+      "name": "Get FAQs by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/faqs?category=technical&status=published",
+          "host": ["{{baseUrl}}"],
+          "path": ["faqs"],
+          "query": [
+            {
+              "key": "category",
+              "value": "technical"
+            },
+            {
+              "key": "status",
+              "value": "published"
+            }
+          ]
+        },
+        "description": "Get FAQs filtered by category"
+      }
+    },
+    {
+      "name": "Search FAQs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/faqs?search=voice&status=published",
+          "host": ["{{baseUrl}}"],
+          "path": ["faqs"],
+          "query": [
+            {
+              "key": "search",
+              "value": "voice"
+            },
+            {
+              "key": "status",
+              "value": "published"
+            }
+          ]
+        },
+        "description": "Search FAQs by keyword"
+      }
+    },
+    {
+      "name": "Get Single FAQ",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/faqs/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["faqs", "1"]
+        },
+        "description": "Get a specific FAQ by ID"
+      }
+    },
+    {
+      "name": "Create FAQ",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What is the maximum number of devices AVA can control?\",\n  \"answer\": \"<p>AVA can control up to <strong>50 smart devices</strong> per room simultaneously, including lighting, HVAC, entertainment systems, and window coverings. The system uses efficient protocols to ensure responsive performance even with multiple devices connected.</p>\",\n  \"category\": \"technical\",\n  \"display_order\": 10,\n  \"status\": \"published\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/faqs",
+          "host": ["{{baseUrl}}"],
+          "path": ["faqs"]
+        },
+        "description": "Create a new FAQ"
+      }
+    },
+    {
+      "name": "Update FAQ",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How does AVA activation work? Is it always listening? (Updated)\",\n  \"answer\": \"<p><strong>No, AVA is NOT always listening.</strong> The system operates with strict privacy controls. Updated content here.</p>\",\n  \"category\": \"privacy\",\n  \"display_order\": 1,\n  \"status\": \"published\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/faqs/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["faqs", "1"]
+        },
+        "description": "Update an existing FAQ"
+      }
+    },
+    {
+      "name": "Delete FAQ",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/faqs/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["faqs", "999"]
+        },
+        "description": "Delete a FAQ by ID"
+      }
+    },
+    {
+      "name": "Get Categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/categories",
+          "host": ["{{baseUrl}}"],
+          "path": ["categories"]
+        },
+        "description": "Get all available categories"
+      }
+    },
+    {
+      "name": "Get Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/stats",
+          "host": ["{{baseUrl}}"],
+          "path": ["stats"]
+        },
+        "description": "Get FAQ statistics"
+      }
+    },
+    {
+      "name": "Export FAQs (JSON)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/export/json?status=published",
+          "host": ["{{baseUrl}}"],
+          "path": ["export", "json"],
+          "query": [
+            {
+              "key": "status",
+              "value": "published"
+            }
+          ]
+        },
+        "description": "Export all published FAQs as JSON"
+      }
+    },
+    {
+      "name": "Import FAQs (Bulk)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"question\": \"Test FAQ 1\",\n    \"answer\": \"<p>Test answer 1</p>\",\n    \"category\": \"technical\",\n    \"display_order\": 100,\n    \"status\": \"draft\"\n  },\n  {\n    \"question\": \"Test FAQ 2\",\n    \"answer\": \"<p>Test answer 2</p>\",\n    \"category\": \"features\",\n    \"display_order\": 101,\n    \"status\": \"draft\"\n  }\n]"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/import/json",
+          "host": ["{{baseUrl}}"],
+          "path": ["import", "json"]
+        },
+        "description": "Bulk import FAQs from JSON array"
+      }
+    },
+    {
+      "name": "Get Audit Log",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/audit-log?limit=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["audit-log"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Get audit log of all changes"
+      }
+    }
+  ]
+}

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go-Nimbus Knowledge Portal | Technical Resources</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a2540;
+            --secondary: #00d4ff;
+            --accent: #ff6b35;
+            --text-dark: #1a1a1a;
+            --text-light: #f8f9fa;
+            --bg-light: #ffffff;
+            --bg-dark: #0f172a;
+            --gradient-1: linear-gradient(135deg, #0a2540 0%, #1e3a5f 100%);
+            --gradient-2: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--gradient-1);
+            color: var(--text-light);
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--text-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+        }
+
+        .nav-item {
+            padding: 1.25rem 0;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--secondary);
+            border-bottom-color: var(--secondary);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        /* FAQ Accordion */
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(to right, rgba(0, 212, 255, 0.03), transparent);
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(to right, rgba(0, 212, 255, 0.08), transparent);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 2000px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .faq-answer-content {
+            color: #555;
+            line-height: 1.8;
+            padding-top: 0.5rem;
+        }
+
+        .faq-answer-content ul, .faq-answer-content ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .faq-answer-content li {
+            margin: 0.5rem 0;
+        }
+
+        .faq-answer-content strong {
+            color: var(--primary);
+        }
+
+        .faq-answer-content p {
+            margin: 0.75rem 0;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid var(--secondary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6b7280;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .nav-container {
+                gap: 1rem;
+            }
+
+            .nav-item {
+                font-size: 0.85rem;
+                padding: 1rem 0;
+            }
+        }
+
+        /* Category Badge */
+        .faq-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .category-technical {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .category-privacy {
+            background: #fce7f3;
+            color: #9f1239;
+        }
+
+        .category-integration {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .category-features {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .category-support {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="logo">Go-Nimbus</h1>
+            <p class="tagline">Technical Knowledge Portal - Powered by Aiello AI</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#technical-faqs" class="nav-item active">Technical FAQs</a>
+            <a href="#privacy" class="nav-item">Privacy & Security</a>
+            <a href="#integration" class="nav-item">Integration</a>
+            <a href="#features" class="nav-item">Features</a>
+            <a href="#support" class="nav-item">Support</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Technical FAQs Section -->
+        <section id="technical-faqs" class="section">
+            <div class="section-header">
+                <div class="section-icon">❓</div>
+                <h2 class="section-title">Technical FAQs</h2>
+            </div>
+
+            <div id="technicalFaqs" class="faq-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading FAQs...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy & Security FAQs -->
+        <section id="privacy" class="section">
+            <div class="section-header">
+                <div class="section-icon">🔒</div>
+                <h2 class="section-title">Privacy & Security</h2>
+            </div>
+
+            <div id="privacyFaqs" class="faq-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading FAQs...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integration FAQs -->
+        <section id="integration" class="section">
+            <div class="section-header">
+                <div class="section-icon">🔗</div>
+                <h2 class="section-title">Integration</h2>
+            </div>
+
+            <div id="integrationFaqs" class="faq-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading FAQs...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features FAQs -->
+        <section id="features" class="section">
+            <div class="section-header">
+                <div class="section-icon">✨</div>
+                <h2 class="section-title">Features</h2>
+            </div>
+
+            <div id="featuresFaqs" class="faq-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading FAQs...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support FAQs -->
+        <section id="support" class="section">
+            <div class="section-header">
+                <div class="section-icon">🎯</div>
+                <h2 class="section-title">Support</h2>
+            </div>
+
+            <div id="supportFaqs" class="faq-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading FAQs...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Go-Nimbus</h3>
+                <p>Go-Nimbus partners with Aiello to deliver cutting-edge AI voice assistant technology to the hospitality industry.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#technical-faqs">Technical FAQs</a></li>
+                    <li><a href="#privacy">Privacy & Security</a></li>
+                    <li><a href="#integration">Integration</a></li>
+                    <li><a href="#features">Features</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://aiello.ai" target="_blank">Aiello.ai Official Site</a></li>
+                    <li><a href="/admin">Admin Dashboard</a></li>
+                    <li><a href="/api/export/json?status=published" target="_blank">Download FAQs (JSON)</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 5F, No. 60, Lane 321, Yangguang St<br>Neihu District, Taipei City, 114</p>
+                <p>📧 support@aiello.ai</p>
+                <p>📞 +886-2-2657-5057</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Go-Nimbus & Aiello Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTopBtn">↑</button>
+
+    <script>
+        // API Configuration
+        const API_BASE = window.location.origin + '/api';
+
+        // Load FAQs on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFAQsByCategory('technical', 'technicalFaqs');
+            loadFAQsByCategory('privacy', 'privacyFaqs');
+            loadFAQsByCategory('integration', 'integrationFaqs');
+            loadFAQsByCategory('features', 'featuresFaqs');
+            loadFAQsByCategory('support', 'supportFaqs');
+        });
+
+        // Load FAQs by category
+        async function loadFAQsByCategory(category, containerId) {
+            const container = document.getElementById(containerId);
+            
+            try {
+                const response = await fetch(`${API_BASE}/faqs?category=${category}&status=published`);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to load FAQs');
+                }
+                
+                const data = await response.json();
+                const faqs = data.data || [];
+                
+                if (faqs.length === 0) {
+                    container.innerHTML = '<div class="empty-state">No FAQs available in this category yet.</div>';
+                    return;
+                }
+                
+                // Render FAQs
+                container.innerHTML = faqs.map((faq, index) => `
+                    <div class="faq-item" data-faq-id="${faq.id}">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>
+                                ${faq.question}
+                                <span class="faq-category category-${faq.category}">${faq.category}</span>
+                            </span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                ${faq.answer}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error(`Error loading ${category} FAQs:`, error);
+                container.innerHTML = '<div class="empty-state">Failed to load FAQs. Please try again later.</div>';
+            }
+        }
+
+        // Toggle FAQ
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all other FAQs in the same container
+            const container = faqItem.parentElement;
+            container.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current FAQ
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-item').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // Update active state
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                link.classList.add('active');
+                
+                // Scroll to section
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

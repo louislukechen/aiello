@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go-Nimbus Knowledge Portal | Technical Resources</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a2540;
+            --secondary: #00d4ff;
+            --accent: #ff6b35;
+            --text-dark: #1a1a1a;
+            --text-light: #f8f9fa;
+            --bg-light: #ffffff;
+            --bg-dark: #0f172a;
+            --gradient-1: linear-gradient(135deg, #0a2540 0%, #1e3a5f 100%);
+            --gradient-2: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--gradient-1);
+            color: var(--text-light);
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--text-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+        }
+
+        .nav-item {
+            padding: 1.25rem 0;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--secondary);
+            border-bottom-color: var(--secondary);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-2);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-content {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* FAQ Accordion */
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(to right, rgba(0, 212, 255, 0.03), transparent);
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(to right, rgba(0, 212, 255, 0.08), transparent);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .faq-answer-content {
+            color: #555;
+            line-height: 1.8;
+            padding-top: 0.5rem;
+        }
+
+        .faq-answer-content ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .faq-answer-content li {
+            margin: 0.5rem 0;
+        }
+
+        .faq-answer-content strong {
+            color: var(--primary);
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--bg-dark);
+            color: #00d4ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 212, 255, 0.05));
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05));
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box-title {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Tech Specs Table */
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tech-table thead {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .tech-table th,
+        .tech-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .tech-table tbody tr:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .tech-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--gradient-2);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .badge-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                gap: 1rem;
+            }
+
+            .nav-item {
+                font-size: 0.85rem;
+                padding: 1rem 0;
+            }
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="logo">Go-Nimbus</h1>
+            <p class="tagline">Technical Knowledge Portal - Powered by Aiello AI</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#overview" class="nav-item active">Overview</a>
+            <a href="#technology" class="nav-item">Technology</a>
+            <a href="#features" class="nav-item">Features</a>
+            <a href="#technical-faqs" class="nav-item">Technical FAQs</a>
+            <a href="#integration" class="nav-item">Integration</a>
+            <a href="#support" class="nav-item">Support</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <div class="section-header">
+                <div class="section-icon">🏨</div>
+                <h2 class="section-title">Aiello Voice Assistant Overview</h2>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">What is Aiello Voice Assistant (AVA)?</h3>
+                    <div class="card-content">
+                        <p>AVA is the most advanced Voice AI Solution designed specifically for the hospitality industry. It leverages cutting-edge natural language processing and machine learning to provide seamless, contactless guest experiences.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">AI-Powered</span>
+                            <span class="badge">Multi-Language</span>
+                            <span class="badge">IHG Certified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Key Benefits</h3>
+                    <div class="card-content">
+                        <ul style="list-style: none; padding: 0;">
+                            <li>✓ Cut operational costs by up to 40%</li>
+                            <li>✓ Reduce front-desk calls by 60%</li>
+                            <li>✓ 24/7 multilingual guest support</li>
+                            <li>✓ Enhanced guest satisfaction</li>
+                            <li>✓ Data-driven insights</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Deployment Scale</h3>
+                    <div class="card-content">
+                        <p>Trusted globally with deployment in over 10,000+ hotel rooms worldwide. Working with innovative hotel brands including InterContinental, Chatrium Grand, and Silks Place.</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge-outline badge">Global Reach</span>
+                            <span class="badge-outline badge">Proven Track Record</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section id="technology" class="section">
+            <div class="section-header">
+                <div class="section-icon">⚙️</div>
+                <h2 class="section-title">Technology Stack</h2>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">🚀 Next-Generation AI Architecture</div>
+                <p>Aiello's technology combines multiple advanced AI components working in harmony to deliver exceptional voice interaction experiences.</p>
+            </div>
+
+            <table class="tech-table">
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Technology</th>
+                        <th>Capability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ASR</strong></td>
+                        <td>Automatic Speech Recognition</td>
+                        <td>Converts speech to text with noise reduction, echo cancellation, and multi-language support</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NLU</strong></td>
+                        <td>Natural Language Understanding</td>
+                        <td>Multi-model classifier using hybrid LLM and simple AI for intent recognition</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TTS</strong></td>
+                        <td>Neural Text-to-Speech</td>
+                        <td>40+ languages, 220+ voice options with human-like pronunciation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Knowledge Graph</strong></td>
+                        <td>Graph Database (GDB)</td>
+                        <td>Industry-specific knowledge base for accurate contextual responses</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deep Learning</strong></td>
+                        <td>Multi-intent NLU Framework</td>
+                        <td>Understands multiple intentions from single conversation strand</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="card-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <h3 class="card-title">Hybrid AI Model</h3>
+                    <div class="card-content">
+                        <p><strong>LLM for Complex Queries:</strong> Handles sophisticated questions like "I'm here for a relaxing weekend getaway. How should I plan my day?"</p>
+                        <p style="margin-top: 1rem;"><strong>Simple AI for Commands:</strong> Quick responses to direct commands like "Lights ON" or "Set temperature to 22°C"</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Edge Computing</h3>
+                    <div class="card-content">
+                        <p>On-device processing with microphone array technology enables real-time voice analysis, background noise reduction, and acoustic feature extraction for optimal performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section">
+            <div class="section-header">
+                <div class="section-icon">✨</div>
+                <h2 class="section-title">Core Features</h2>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">🕐 Essential Services</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Time & alarm management</li>
+                            <li>International time zones</li>
+                            <li>Weather information</li>
+                            <li>Hotel information (WiFi, breakfast, gym, check-out)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">🛎️ Guest Services</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Welcome mode personalization</li>
+                            <li>Housekeeping & DND requests</li>
+                            <li>Room service (water, towels, amenities)</li>
+                            <li>Complaint management</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">📞 Communication</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Direct room-to-room calling</li>
+                            <li>Front desk communication</li>
+                            <li>Emergency call functionality</li>
+                            <li>Multi-language support</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">🎮 Smart Room Control</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Lighting control & scene presets</li>
+                            <li>Temperature management</li>
+                            <li>Curtain & blind automation</li>
+                            <li>TV channel selection & volume</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">💰 Revenue Enhancement</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Upselling recommendations</li>
+                            <li>Spa & dining bookings</li>
+                            <li>Local attraction information</li>
+                            <li>Personalized service suggestions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">📊 Analytics Dashboard</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Real-time device connectivity monitoring</li>
+                            <li>Check-in/out status tracking</li>
+                            <li>Service request analytics</li>
+                            <li>Guest behavior insights</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical FAQs Section -->
+        <section id="technical-faqs" class="section">
+            <div class="section-header">
+                <div class="section-icon">❓</div>
+                <h2 class="section-title">Technical FAQs</h2>
+            </div>
+
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does AVA activation work? Is it always listening?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p><strong>No, AVA is NOT always listening.</strong> The system operates with strict privacy controls:</p>
+                            
+                            <div class="info-box">
+                                <div class="info-box-title">⚡ Activation Process</div>
+                                <ul>
+                                    <li><strong>Inactive State:</strong> AVA remains completely off until activated</li>
+                                    <li><strong>Trigger Phrase:</strong> Guest says "Hello AI" to begin interaction</li>
+                                    <li><strong>8-Second Window:</strong> System captures up to 8 seconds of audio for command processing</li>
+                                    <li><strong>No Storage:</strong> Audio is processed in real-time and never recorded or stored</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Guest Control:</strong> Users can mute or unplug AVA at any time to immediately stop all voice processing. The device will remain inactive unless the guest explicitly chooses to use it.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What data does AVA collect and how is it protected?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p><strong>AVA does NOT collect personally identifiable information</strong> (names, phone numbers, emails). Only essential operational data is collected:</p>
+                            
+                            <table class="tech-table">
+                                <thead>
+                                    <tr>
+                                        <th>Data Type</th>
+                                        <th>Purpose</th>
+                                        <th>Storage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Room Number</strong></td>
+                                        <td>Associate requests with specific guest rooms</td>
+                                        <td>Session only</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Query Text</strong></td>
+                                        <td>Voice-to-text conversion after trigger phrase</td>
+                                        <td>Not recorded</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Control Commands</strong></td>
+                                        <td>Execute in-room feature controls</td>
+                                        <td>Event logs</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Device Info</strong></td>
+                                        <td>Technical logs (status, power, network)</td>
+                                        <td>System diagnostics</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Timestamps</strong></td>
+                                        <td>Service tracking and performance analysis</td>
+                                        <td>Analytics database</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="warning-box">
+                                <div class="warning-box-title">🔒 Security Measures</div>
+                                <ul>
+                                    <li><strong>Encryption:</strong> All data transmissions are encrypted end-to-end</li>
+                                    <li><strong>Access Controls:</strong> Strict role-based access to backend systems</li>
+                                    <li><strong>Security Audits:</strong> Regular third-party security assessments</li>
+                                    <li><strong>Compliance:</strong> Full adherence to GDPR, CCPA, and local data protection laws</li>
+                                    <li><strong>No Audio Recording:</strong> Zero audio files are ever stored on servers</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What languages and voice options are supported?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>AVA's Neural TTS (Text-to-Speech) framework provides extensive multilingual support:</p>
+                            
+                            <div class="card-grid">
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Language Coverage</h4>
+                                    <p><strong>40+ languages and dialects</strong> including:</p>
+                                    <ul>
+                                        <li>English (US, UK, AU, etc.)</li>
+                                        <li>Chinese (Mandarin, Cantonese)</li>
+                                        <li>Japanese, Korean, Thai</li>
+                                        <li>Spanish, French, German</li>
+                                        <li>Arabic, Hindi, Portuguese</li>
+                                        <li>And many more regional variants</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Voice Personalization</h4>
+                                    <p><strong>220+ voice options</strong> featuring:</p>
+                                    <ul>
+                                        <li>Male and female voices</li>
+                                        <li>Multiple age demographics</li>
+                                        <li>Regional accent variations</li>
+                                        <li>Professional vs. casual tones</li>
+                                        <li>Brand-customizable voice profiles</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p style="margin-top: 1rem;"><strong>Accent Recognition:</strong> The ASR system recognizes various accents and dialects, making it accessible for global audiences.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does the multi-intent NLU technology work?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Aiello's proprietary <strong>Multi-Intent Natural Language Understanding</strong> framework represents a significant advancement over traditional keyword-based systems:</p>
+                            
+                            <div class="info-box">
+                                <div class="info-box-title">🧠 How It Works</div>
+                                <p><strong>Traditional Systems:</strong> Recognize single commands per interaction</p>
+                                <p><strong>Aiello Multi-Intent NLU:</strong> Understands multiple intentions from a single conversation strand and executes sequential, logical actions</p>
+                            </div>
+
+                            <p><strong>Example Scenario:</strong></p>
+                            <div class="code-block">
+Guest: "I'm feeling cold and it's too bright in here, also can you order me some towels?"
+
+AVA Processing:
+1. Intent 1: Temperature adjustment → Increase AC temperature
+2. Intent 2: Lighting control → Dim room lights
+3. Intent 3: Service request → Order towels to room
+
+All actions executed automatically in logical sequence.
+                            </div>
+
+                            <p><strong>Technical Components:</strong></p>
+                            <ul>
+                                <li><strong>Context Analysis:</strong> Understands semantic meaning beyond keywords</li>
+                                <li><strong>Knowledge Graph Database (GDB):</strong> Industry-specific knowledge for accurate responses</li>
+                                <li><strong>Multi-Model Classifier:</strong> Routes queries to optimal AI model (LLM vs. simple AI)</li>
+                                <li><strong>Conversational Memory:</strong> Maintains context across multi-turn conversations</li>
+                                <li><strong>Clarification Engine:</strong> Asks human-like follow-up questions when needed</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What smart room devices can AVA control?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>AVA integrates with comprehensive smart room infrastructure through standard protocols and custom integrations:</p>
+                            
+                            <table class="tech-table">
+                                <thead>
+                                    <tr>
+                                        <th>Device Category</th>
+                                        <th>Control Capabilities</th>
+                                        <th>Voice Commands</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Lighting</strong></td>
+                                        <td>On/Off, Dimming, Scene presets (Morning, Night, Reading)</td>
+                                        <td>"Turn on lights", "Set to 50%", "Morning mode"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HVAC</strong></td>
+                                        <td>Temperature control, Mode selection (Cool/Heat/Auto)</td>
+                                        <td>"I'm cold", "Set to 22°C", "Turn off AC"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Window Coverings</strong></td>
+                                        <td>Open/Close curtains, Blinds adjustment</td>
+                                        <td>"Open curtains", "Close blinds", "50% open"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Entertainment</strong></td>
+                                        <td>TV power, Channel selection, Volume control, Input switching</td>
+                                        <td>"Turn on TV", "CNN", "Volume up", "HDMI 2"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Door Locks</strong></td>
+                                        <td>Status checking (security protocols apply)</td>
+                                        <td>"Is my door locked?"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="info-box">
+                                <div class="info-box-title">🔌 Integration Protocols</div>
+                                <ul>
+                                    <li><strong>BACnet:</strong> Building automation and control networks</li>
+                                    <li><strong>KNX:</strong> European smart building standard</li>
+                                    <li><strong>Zigbee/Z-Wave:</strong> Wireless smart device protocols</li>
+                                    <li><strong>MQTT:</strong> IoT message queue telemetry</li>
+                                    <li><strong>REST API:</strong> Custom hotel system integrations</li>
+                                    <li><strong>PMS Integration:</strong> Property Management Systems (Opera, Protel, etc.)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does AVA integrate with existing hotel systems?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>AVA is designed as a <strong>plug-and-play solution</strong> with comprehensive integration capabilities:</p>
+                            
+                            <div class="card-grid">
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">🏨 Property Management (PMS)</h4>
+                                    <ul>
+                                        <li>Guest check-in/out synchronization</li>
+                                        <li>Room status updates</li>
+                                        <li>Guest profile data access</li>
+                                        <li>Billing integration</li>
+                                        <li>VIP recognition</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">📋 Task Management (TMS Pro)</h4>
+                                    <ul>
+                                        <li>Housekeeping request routing</li>
+                                        <li>Maintenance ticket creation</li>
+                                        <li>Service priority management</li>
+                                        <li>Staff notification system</li>
+                                        <li>Completion tracking</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">☎️ Telephony (PBX)</h4>
+                                    <ul>
+                                        <li>Voice call routing</li>
+                                        <li>Front desk connection</li>
+                                        <li>Room-to-room calling</li>
+                                        <li>Emergency service access</li>
+                                        <li>Call logging</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">📺 Digital Signage</h4>
+                                    <ul>
+                                        <li>Hotel information display</li>
+                                        <li>Promotional content</li>
+                                        <li>Event schedules</li>
+                                        <li>Interactive menus</li>
+                                        <li>Local attractions</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="warning-box">
+                                <div class="warning-box-title">⚙️ Implementation Process</div>
+                                <p><strong>Typical deployment timeline: 2-4 weeks</strong></p>
+                                <ol>
+                                    <li><strong>System Assessment:</strong> Evaluate existing infrastructure (1-2 days)</li>
+                                    <li><strong>API Configuration:</strong> Set up integrations with hotel systems (3-5 days)</li>
+                                    <li><strong>Knowledge Base Setup:</strong> Customize hotel-specific information (2-3 days)</li>
+                                    <li><strong>Device Installation:</strong> Hardware deployment in rooms (1 week)</li>
+                                    <li><strong>Staff Training:</strong> Hotel team onboarding (2 days)</li>
+                                    <li><strong>Testing & Optimization:</strong> System validation (3-5 days)</li>
+                                    <li><strong>Go-Live Support:</strong> Monitoring and adjustments (ongoing)</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What happens if AVA doesn't understand a request?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>AVA employs sophisticated fallback and learning mechanisms:</p>
+                            
+                            <div class="info-box">
+                                <div class="info-box-title">🔄 Intelligent Fallback Process</div>
+                                <ol>
+                                    <li><strong>Clarification Request:</strong> "I'm not sure I understood. Could you rephrase that?"</li>
+                                    <li><strong>Suggestion Offering:</strong> "Did you mean to adjust the temperature or the lighting?"</li>
+                                    <li><strong>Human Escalation:</strong> "Let me connect you with the front desk for assistance"</li>
+                                    <li><strong>Learning Loop:</strong> Unrecognized queries are logged for continuous improvement</li>
+                                </ol>
+                            </div>
+
+                            <p><strong>Continuous Learning:</strong></p>
+                            <ul>
+                                <li><strong>Query Analysis:</strong> Failed interactions are reviewed by AI training teams</li>
+                                <li><strong>Model Updates:</strong> Regular NLU model refinements based on real usage data</li>
+                                <li><strong>Hotel-Specific Tuning:</strong> Knowledge base evolves with property-specific terminology</li>
+                                <li><strong>Feedback Integration:</strong> Guest satisfaction metrics drive improvements</li>
+                            </ul>
+
+                            <p><strong>Current Accuracy Metrics:</strong></p>
+                            <ul>
+                                <li>Intent Recognition: >95% accuracy</li>
+                                <li>Multi-language Understanding: >93% accuracy</li>
+                                <li>Command Execution Success: >97%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 8 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does noise reduction work in busy hotel environments?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>AVA's advanced audio processing ensures reliable voice recognition even in noisy conditions:</p>
+                            
+                            <table class="tech-table">
+                                <thead>
+                                    <tr>
+                                        <th>Technology</th>
+                                        <th>Function</th>
+                                        <th>Benefit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Microphone Array</strong></td>
+                                        <td>Multiple directional microphones</td>
+                                        <td>Beamforming for voice direction detection</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Echo Cancellation</strong></td>
+                                        <td>Removes feedback from TV/music</td>
+                                        <td>Clean audio input without interference</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Noise Suppression</strong></td>
+                                        <td>AI-powered background noise filtering</td>
+                                        <td>Isolates human voice from ambient sounds</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Acoustic Feature Extraction</strong></td>
+                                        <td>Voice pattern recognition</td>
+                                        <td>Focuses on speech frequencies</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Edge Computing</strong></td>
+                                        <td>On-device real-time processing</td>
+                                        <td>Instant noise reduction without latency</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p><strong>Tested Scenarios:</strong></p>
+                            <ul>
+                                <li>TV volume at normal listening levels</li>
+                                <li>Air conditioning running</li>
+                                <li>Shower/bathroom noise</li>
+                                <li>Multiple people talking</li>
+                                <li>Street noise through windows</li>
+                            </ul>
+
+                            <p style="margin-top: 1rem;"><strong>Performance:</strong> AVA maintains >90% accuracy in environments with up to 65dB background noise (normal conversation level).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 9 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can AVA be customized for different hotel brands?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p><strong>Yes! AVA offers extensive customization</strong> to align with your brand identity and service standards:</p>
+                            
+                            <div class="card-grid">
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">🎨 Brand Identity</h4>
+                                    <ul>
+                                        <li><strong>Voice Selection:</strong> Choose from 220+ voices matching brand personality</li>
+                                        <li><strong>Greeting Messages:</strong> Custom welcome scripts</li>
+                                        <li><strong>Visual Interface:</strong> Branded UI on touchscreen</li>
+                                        <li><strong>Hardware Design:</strong> Custom device aesthetics available</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">📚 Content Customization</h4>
+                                    <ul>
+                                        <li><strong>Property Information:</strong> Specific hotel amenities, hours, policies</li>
+                                        <li><strong>Local Recommendations:</strong> Curated restaurant/attraction suggestions</li>
+                                        <li><strong>Service Offerings:</strong> Spa, dining, event services</li>
+                                        <li><strong>Promotional Content:</strong> Special offers, upselling opportunities</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">⚙️ Functional Configuration</h4>
+                                    <ul>
+                                        <li><strong>Service Workflows:</strong> Custom request routing</li>
+                                        <li><strong>Room Control Profiles:</strong> Define controllable devices</li>
+                                        <li><strong>Permission Levels:</strong> Guest vs. staff capabilities</li>
+                                        <li><strong>Language Priority:</strong> Set default and available languages</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">📊 Analytics Preferences</h4>
+                                    <ul>
+                                        <li><strong>Dashboard Views:</strong> Custom KPI displays</li>
+                                        <li><strong>Report Formats:</strong> Tailored data exports</li>
+                                        <li><strong>Alert Settings:</strong> Notification thresholds</li>
+                                        <li><strong>Integration Depth:</strong> BI tool connectivity</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="info-box">
+                                <div class="info-box-title">🏆 Chain-Level Customization</div>
+                                <p>For hotel chains, AVA supports:</p>
+                                <ul>
+                                    <li><strong>Central Management:</strong> Consistent brand standards across properties</li>
+                                    <li><strong>Property-Level Overrides:</strong> Location-specific information</li>
+                                    <li><strong>Multi-tier Knowledge Base:</strong> Corporate + regional + property data</li>
+                                    <li><strong>Unified Analytics:</strong> Cross-property performance dashboards</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 10 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What are the hardware and network requirements?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>AVA is designed for straightforward deployment with minimal infrastructure changes:</p>
+                            
+                            <div class="warning-box">
+                                <div class="warning-box-title">🖥️ Hardware Specifications</div>
+                                <p><strong>AVA Device (per room):</strong></p>
+                                <ul>
+                                    <li>Touchscreen display (7-10 inches)</li>
+                                    <li>Quad-core processor with edge AI acceleration</li>
+                                    <li>Microphone array (3-6 mics with beamforming)</li>
+                                    <li>High-quality speaker system</li>
+                                    <li>WiFi 802.11ac/ax + Ethernet port</li>
+                                    <li>Bluetooth 5.0 for device pairing</li>
+                                    <li>Power: 12V DC, <20W consumption</li>
+                                </ul>
+                            </div>
+
+                            <table class="tech-table">
+                                <thead>
+                                    <tr>
+                                        <th>Requirement</th>
+                                        <th>Minimum</th>
+                                        <th>Recommended</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Network Bandwidth</strong></td>
+                                        <td>1 Mbps per device</td>
+                                        <td>5 Mbps per device</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Network Latency</strong></td>
+                                        <td><200ms to cloud</td>
+                                        <td><100ms to cloud</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>WiFi Coverage</strong></td>
+                                        <td>-75dBm signal strength</td>
+                                        <td>-65dBm signal strength</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Power Availability</strong></td>
+                                        <td>Standard 110/220V outlet</td>
+                                        <td>Dedicated circuit recommended</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Central Server</strong></td>
+                                        <td>Cloud-hosted (included)</td>
+                                        <td>Hybrid cloud + on-premise option</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="info-box">
+                                <div class="info-box-title">🔌 Network Configuration</div>
+                                <p><strong>Firewall Requirements:</strong></p>
+                                <ul>
+                                    <li>HTTPS (443) - API communication</li>
+                                    <li>WSS (443) - WebSocket for real-time updates</li>
+                                    <li>NTP (123) - Time synchronization</li>
+                                    <li>Optional: VPN tunnel for enhanced security</li>
+                                </ul>
+                                <p style="margin-top: 1rem;"><strong>VLAN Recommendation:</strong> Separate IoT VLAN for AVA devices with appropriate QoS prioritization</p>
+                            </div>
+
+                            <p><strong>Smart Room Integration Requirements:</strong></p>
+                            <ul>
+                                <li>Compatible IoT hub or gateway (if not using existing)</li>
+                                <li>Smart device protocols: Zigbee/Z-Wave/WiFi/BACnet</li>
+                                <li>Access to building management system APIs</li>
+                                <li>Network routing between AVA and controlled devices</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 11 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does AVA handle guest privacy and GDPR compliance?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Privacy and compliance are foundational to AVA's design:</p>
+                            
+                            <div class="warning-box">
+                                <div class="warning-box-title">🛡️ Privacy by Design Principles</div>
+                                <ul>
+                                    <li><strong>Data Minimization:</strong> Only collect what's necessary for service delivery</li>
+                                    <li><strong>Opt-In Activation:</strong> Guests must explicitly trigger AVA with "Hello AI"</li>
+                                    <li><strong>No Persistent Recording:</strong> Zero audio file storage</li>
+                                    <li><strong>Anonymous Processing:</strong> No linking to guest personal identities</li>
+                                    <li><strong>Guest Control:</strong> Physical mute/unplug options always available</li>
+                                    <li><strong>Transparent Disclosure:</strong> Clear privacy notices in rooms</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Regulatory Compliance:</strong></p>
+                            <table class="tech-table">
+                                <thead>
+                                    <tr>
+                                        <th>Regulation</th>
+                                        <th>Compliance Measures</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>GDPR (EU)</strong></td>
+                                        <td>
+                                            • Right to access data<br>
+                                            • Right to erasure<br>
+                                            • Data portability<br>
+                                            • Privacy impact assessments<br>
+                                            • DPO designation
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CCPA (California)</strong></td>
+                                        <td>
+                                            • Consumer data rights<br>
+                                            • Opt-out mechanisms<br>
+                                            • Privacy policy disclosure<br>
+                                            • No sale of personal data
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>PIPEDA (Canada)</strong></td>
+                                        <td>
+                                            • Consent requirements<br>
+                                            • Safeguarding measures<br>
+                                            • Accountability framework<br>
+                                            • Access to information
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Local Laws</strong></td>
+                                        <td>
+                                            • Country-specific adaptations<br>
+                                            • Regional data residency<br>
+                                            • Local language disclosures<br>
+                                            • Regular compliance updates
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p><strong>Guest Rights Management:</strong></p>
+                            <ul>
+                                <li><strong>Information Access:</strong> Privacy policy available via AVA interface, room cards, and hotel website</li>
+                                <li><strong>Data Requests:</strong> Guests can request data deletion through hotel staff</li>
+                                <li><strong>Consent Withdrawal:</strong> Instant deactivation via mute/unplug</li>
+                                <li><strong>Complaint Mechanism:</strong> Clear escalation path for privacy concerns</li>
+                            </ul>
+
+                            <div class="info-box">
+                                <div class="info-box-title">📋 Hotel Partner Responsibilities</div>
+                                <p>Hotels using AVA are supported with:</p>
+                                <ul>
+                                    <li>Template privacy notices for guest communication</li>
+                                    <li>Staff training materials on privacy handling</li>
+                                    <li>Regular compliance updates and guidance</li>
+                                    <li>Audit trail capabilities for regulatory inquiries</li>
+                                    <li>Data Processing Agreement (DPA) documentation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 12 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What analytics and insights does AVA provide?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>AVA transforms guest interactions into actionable business intelligence:</p>
+                            
+                            <div class="card-grid">
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">📊 Operational Metrics</h4>
+                                    <ul>
+                                        <li>Device uptime and connectivity status</li>
+                                        <li>Service request volumes by type</li>
+                                        <li>Response time analytics</li>
+                                        <li>Staff workload distribution</li>
+                                        <li>Peak usage hours and patterns</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">👥 Guest Behavior Insights</h4>
+                                    <ul>
+                                        <li>Most requested services and amenities</li>
+                                        <li>Room control preferences (temperature, lighting)</li>
+                                        <li>Language preference distribution</li>
+                                        <li>Feature utilization rates</li>
+                                        <li>Guest engagement levels</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">💰 Revenue Opportunities</h4>
+                                    <ul>
+                                        <li>Upsell conversion rates</li>
+                                        <li>Popular amenity recommendations</li>
+                                        <li>Service upgrade acceptance</li>
+                                        <li>F&B ordering patterns</li>
+                                        <li>Spa/wellness bookings via AVA</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card">
+                                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">⚠️ Issue Detection</h4>
+                                    <ul>
+                                        <li>Complaint categorization and trends</li>
+                                        <li>Maintenance request patterns</li>
+                                        <li>Service quality indicators</li>
+                                        <li>Room condition anomalies</li>
+                                        <li>Guest satisfaction signals</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="info-box">
+                                <div class="info-box-title">📈 Dashboard Features</div>
+                                <p><strong>Real-Time Monitoring:</strong></p>
+                                <ul>
+                                    <li>Live device status across all rooms</li>
+                                    <li>Active service requests with priority flagging</li>
+                                    <li>Staff task assignment and completion tracking</li>
+                                    <li>System health alerts and notifications</li>
+                                </ul>
+                                
+                                <p style="margin-top: 1rem;"><strong>Historical Analysis:</strong></p>
+                                <ul>
+                                    <li>Custom date range reporting</li>
+                                    <li>Comparative analysis (day/week/month/year)</li>
+                                    <li>Trend identification and forecasting</li>
+                                    <li>Export capabilities (CSV, PDF, Excel)</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Sample KPIs Tracked:</strong></p>
+                            <ul>
+                                <li><strong>Efficiency Gains:</strong> Average reduction in front desk calls, housekeeping response time</li>
+                                <li><strong>Guest Satisfaction:</strong> AVA usage rate, positive interaction percentage</li>
+                                <li><strong>Revenue Impact:</strong> Upsell revenue attributed to AVA, service attachment rate</li>
+                                <li><strong>Cost Savings:</strong> Labor hour reduction, operational cost per occupied room</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 13 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What support and maintenance is provided?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Aiello provides comprehensive support to ensure optimal AVA performance:</p>
+                            
+                            <table class="tech-table">
+                                <thead>
+                                    <tr>
+                                        <th>Support Type</th>
+                                        <th>Coverage</th>
+                                        <th>Response Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Technical Support</strong></td>
+                                        <td>24/7 hotline and email</td>
+                                        <td>Critical: <1 hour<br>Standard: <4 hours</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>System Monitoring</strong></td>
+                                        <td>Proactive health checks</td>
+                                        <td>Automatic alerts</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Software Updates</strong></td>
+                                        <td>Quarterly feature releases</td>
+                                        <td>Scheduled maintenance windows</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Hardware Warranty</strong></td>
+                                        <td>2-year comprehensive coverage</td>
+                                        <td>Replacement within 48 hours</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Training</strong></td>
+                                        <td>Initial + ongoing programs</td>
+                                        <td>On-demand webinars</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="info-box">
+                                <div class="info-box-title">🔧 Maintenance Services</div>
+                                <p><strong>Included in Service Agreement:</strong></p>
+                                <ul>
+                                    <li><strong>Remote Diagnostics:</strong> Issue identification without on-site visits</li>
+                                    <li><strong>OTA Updates:</strong> Over-the-air firmware and software upgrades</li>
+                                    <li><strong>Knowledge Base Updates:</strong> Continuous refinement of hotel information</li>
+                                    <li><strong>Performance Optimization:</strong> NLU model tuning based on usage data</li>
+                                    <li><strong>Security Patches:</strong> Immediate deployment of security updates</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Training Programs:</strong></p>
+                            <ul>
+                                <li><strong>Hotel Staff Onboarding:</strong> 4-hour comprehensive training covering system operation, guest support, and troubleshooting</li>
+                                <li><strong>Management Dashboard Training:</strong> 2-hour session on analytics and reporting</li>
+                                <li><strong>Advanced Administrator Course:</strong> Full-day deep dive into system configuration</li>
+                                <li><strong>Refresh Training:</strong> Quarterly webinars on new features</li>
+                            </ul>
+
+                            <div class="warning-box">
+                                <div class="warning-box-title">📞 Support Escalation Path</div>
+                                <ol>
+                                    <li><strong>Level 1:</strong> Hotel IT team (basic troubleshooting)</li>
+                                    <li><strong>Level 2:</strong> Aiello Support Center (technical issues)</li>
+                                    <li><strong>Level 3:</strong> Engineering Team (complex problems)</li>
+                                    <li><strong>Level 4:</strong> Product Development (feature requests, bugs)</li>
+                                </ol>
+                                <p style="margin-top: 1rem;"><strong>Priority Support:</strong> Available for enterprise clients with dedicated account managers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Integration Guide Section -->
+        <section id="integration" class="section">
+            <div class="section-header">
+                <div class="section-icon">🔗</div>
+                <h2 class="section-title">Integration Guide</h2>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">🚀 Quick Start Integration</div>
+                <p>AVA is designed for rapid deployment with minimal disruption to hotel operations.</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">Step 1: Infrastructure Assessment</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Network capacity evaluation</li>
+                            <li>WiFi coverage verification</li>
+                            <li>Power outlet availability</li>
+                            <li>Smart device inventory</li>
+                            <li>PMS/TMS compatibility check</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Step 2: System Configuration</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Cloud platform setup</li>
+                            <li>API key generation</li>
+                            <li>Integration endpoints configuration</li>
+                            <li>Knowledge base initialization</li>
+                            <li>Voice and language selection</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Step 3: Device Deployment</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Hardware installation in rooms</li>
+                            <li>Network connectivity setup</li>
+                            <li>Device provisioning and pairing</li>
+                            <li>Smart room integration testing</li>
+                            <li>Quality assurance checks</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Step 4: Training & Launch</h3>
+                    <div class="card-content">
+                        <ul>
+                            <li>Staff training sessions</li>
+                            <li>Pilot testing with select rooms</li>
+                            <li>Feedback collection and adjustments</li>
+                            <li>Full property rollout</li>
+                            <li>Ongoing optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+// Sample API Integration (Pseudocode)
+// Connect to AVA Platform
+
+const avaClient = new AielloClient({
+  apiKey: 'your-api-key',
+  propertyId: 'hotel-property-id',
+  environment: 'production'
+});
+
+// Handle guest service request
+avaClient.on('serviceRequest', async (request) => {
+  const { roomNumber, requestType, details } = request;
+  
+  // Route to hotel PMS/TMS
+  await hotelPMS.createServiceTicket({
+    room: roomNumber,
+    type: requestType,
+    priority: details.urgent ? 'high' : 'normal',
+    description: details.message
+  });
+  
+  // Send acknowledgment back to AVA
+  await avaClient.confirmRequest(request.id, {
+    status: 'received',
+    estimatedTime: '15 minutes'
+  });
+});
+
+// Sync room status
+await avaClient.updateRoomStatus(roomNumber, {
+  occupied: true,
+  guestName: guestData.firstName, // Optional
+  checkInTime: new Date(),
+  preferences: {
+    language: 'en-US',
+    temperature: 22
+  }
+});
+            </div>
+        </section>
+
+        <!-- Support Section -->
+        <section id="support" class="section">
+            <div class="section-header">
+                <div class="section-icon">🎯</div>
+                <h2 class="section-title">Support Resources</h2>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">📚 Documentation</h3>
+                    <div class="card-content">
+                        <p>Comprehensive guides and API references:</p>
+                        <ul>
+                            <li>Technical documentation portal</li>
+                            <li>API integration guides</li>
+                            <li>Troubleshooting manuals</li>
+                            <li>Video tutorials</li>
+                            <li>Best practices library</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">💬 Contact Support</h3>
+                    <div class="card-content">
+                        <p><strong>24/7 Technical Support</strong></p>
+                        <p>📧 Email: support@aiello.ai</p>
+                        <p>📞 Phone: +886-2-2657-5057</p>
+                        <p>🌐 Website: <a href="https://aiello.ai" target="_blank" style="color: var(--secondary);">aiello.ai</a></p>
+                        <p style="margin-top: 1rem;"><strong>Office Hours:</strong> Mon-Fri, 9AM-6PM (GMT+8)</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">🎓 Training</h3>
+                    <div class="card-content">
+                        <p>Professional development programs:</p>
+                        <ul>
+                            <li>Online certification courses</li>
+                            <li>Webinar series</li>
+                            <li>On-site training workshops</li>
+                            <li>Partner enablement programs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">🌟 Success Stories</h3>
+                    <div class="card-content">
+                        <p>Learn from industry leaders:</p>
+                        <ul>
+                            <li>Case studies and testimonials</li>
+                            <li>ROI calculators</li>
+                            <li>Implementation best practices</li>
+                            <li>Industry benchmarks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <div class="info-box-title">🔔 Stay Updated</div>
+                <p>Subscribe to our newsletter for the latest product updates, feature releases, and industry insights. Follow us on social media for real-time news and community engagement.</p>
+                <div style="margin-top: 1rem;">
+                    <span class="badge">LinkedIn</span>
+                    <span class="badge">Twitter/X</span>
+                    <span class="badge">YouTube</span>
+                    <span class="badge">Facebook</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Go-Nimbus</h3>
+                <p>Go-Nimbus partners with Aiello to deliver cutting-edge AI voice assistant technology to the hospitality industry, transforming guest experiences and operational efficiency.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#technology">Technology</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#technical-faqs">Technical FAQs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://aiello.ai" target="_blank">Aiello.ai Official Site</a></li>
+                    <li><a href="https://go-nimbus.com" target="_blank">Go-Nimbus Website</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                    <li><a href="#">Support Portal</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 5F, No. 60, Lane 321, Yangguang St<br>Neihu District, Taipei City, 114</p>
+                <p>📧 support@aiello.ai</p>
+                <p>📞 +886-2-2657-5057</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Go-Nimbus & Aiello Inc. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTopBtn">↑</button>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Toggle current FAQ
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-item').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // Update active state
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                link.classList.add('active');
+                
+                // Scroll to section
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
